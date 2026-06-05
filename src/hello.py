@@ -15,10 +15,20 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def prompt_for_name() -> str:
+    """Prompt until the user enters a non-empty name."""
+    while True:
+        name = input("상대방의 이름을 입력하세요: ").strip()
+        if name:
+            return name
+
+        print("이름은 비워둘 수 없습니다.")
+
+
 def main() -> None:
     """Run the greeting CLI."""
     args = parse_args()
-    name = args.name or input("Enter your name: ").strip()
+    name = args.name or prompt_for_name()
 
     print(f"{args.greeting}, {name}!")
 
